@@ -1,0 +1,16 @@
+/* Edge — thin gray lines, no glow */
+.mindmap-edge .react-flow__edge-path {
+  stroke: var(--edge-color) !important;
+  stroke-width: 1 !important;
+  transition: stroke 0.15s ease;
+}
+
+.mindmap-edge:hover .react-flow__edge-path {
+  stroke: #4a4a4a !important;
+  stroke-width: 1.5 !important;
+}
+
+.mindmap-edge.selected .react-flow__edge-path {
+  stroke: #555555 !important;
+  stroke-width: 1.5 !important;
+}

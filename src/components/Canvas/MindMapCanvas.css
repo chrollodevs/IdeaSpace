@@ -1,0 +1,67 @@
+/* Canvas Container */
+.mindmap-canvas {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+}
+
+.react-flow {
+  background: var(--canvas-bg) !important;
+}
+
+/* Controls */
+.canvas-controls {
+  background: var(--panel-bg) !important;
+  border: 1px solid var(--panel-border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  bottom: 56px !important;
+}
+
+.canvas-controls button {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--panel-border) !important;
+  color: var(--text-tertiary) !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.canvas-controls button:hover {
+  background: #2a2a2a !important;
+  color: var(--text-secondary) !important;
+}
+
+.canvas-controls button:last-child {
+  border-bottom: none !important;
+}
+
+.canvas-controls button svg {
+  fill: currentColor !important;
+}
+
+.canvas-controls button svg path {
+  fill: currentColor !important;
+}
+
+/* MiniMap */
+.canvas-minimap {
+  background: var(--panel-bg) !important;
+  border: 1px solid var(--panel-border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: none !important;
+  bottom: 12px !important;
+  right: 44px !important;
+  width: 140px !important;
+  height: 90px !important;
+}
+
+/* Selection box */
+.react-flow__selection {
+  background: rgba(136, 136, 136, 0.06) !important;
+  border: 1px solid rgba(136, 136, 136, 0.15) !important;
+}
