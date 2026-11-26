@@ -1,0 +1,19 @@
+.crosslink-edge {
+  stroke: var(--text-tertiary) !important;
+  stroke-width: 1.25px !important;
+  stroke-dasharray: 5 4;
+  opacity: 0.45;
+  transition: stroke 0.15s ease, opacity 0.15s ease, stroke-width 0.15s ease;
+}
+
+.react-flow__edge:hover .crosslink-edge,
+.crosslink-edge.endpoint-selected {
+  stroke: var(--text-secondary) !important;
+  opacity: 0.85;
+}
+
+.crosslink-edge.selected {
+  stroke: var(--text-primary) !important;
+  stroke-width: 1.75px !important;
+  opacity: 1;
+}

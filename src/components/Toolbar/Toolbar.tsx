@@ -6,6 +6,7 @@ import './Toolbar.css';
 
 export default function Toolbar() {
   const nodes = useMindMapStore((s) => s.nodes);
+  const crossLinks = useMindMapStore((s) => s.crossLinks);
   const addNode = useMindMapStore((s) => s.addNode);
   const addStickyNote = useMindMapStore((s) => s.addStickyNote);
   const clearAll = useMindMapStore((s) => s.clearAll);
@@ -39,8 +40,8 @@ export default function Toolbar() {
   }, [addStickyNote, screenToFlowPosition]);
 
   const handleExport = useCallback(() => {
-    exportToJSON(nodes);
-  }, [nodes]);
+    exportToJSON(nodes, crossLinks);
+  }, [nodes, crossLinks]);
 
   const handleImport = useCallback(() => {
     fileInputRef.current?.click();
@@ -52,8 +53,8 @@ export default function Toolbar() {
       if (!file) return;
 
       try {
-        const importedNodes = await importFromJSON(file);
-        importData(importedNodes);
+        const imported = await importFromJSON(file);
+        importData(imported.nodes, undefined, imported.crossLinks);
       } catch (err) {
         alert('Failed to import: ' + (err as Error).message);
       }
@@ -73,8 +74,12 @@ export default function Toolbar() {
   }, [clearAll]);
 
   const toggleTheme = useCallback(() => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
+    const themes: ('dark' | 'light' | 'drafting')[] = ['dark', 'light', 'drafting'];
+    const nextIdx = (themes.indexOf(theme) + 1) % themes.length;
+    setTheme(themes[nextIdx]);
   }, [theme, setTheme]);
+
+  const themeLabel = theme === 'dark' ? 'Dark' : theme === 'light' ? 'Light' : 'Drafting';
 
   const cycleFont = useCallback(() => {
     // Array order of toggling
@@ -128,7 +133,7 @@ export default function Toolbar() {
           {fontLabel}
         </button>
 
-        <button className="toolbar-btn" onClick={toggleTheme} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
+        <button className="toolbar-btn" onClick={toggleTheme} title={`Theme: ${themeLabel} (click to switch)`}>
           {theme === 'dark' ? (
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="5" />
@@ -141,11 +146,18 @@ export default function Toolbar() {
               <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
               <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
             </svg>
-          ) : (
+          ) : theme === 'light' ? (
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
             </svg>
+          ) : (
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="1" />
+              <line x1="3" y1="9" x2="21" y2="9" />
+              <line x1="9" y1="3" x2="9" y2="21" />
+            </svg>
           )}
+          {themeLabel}
         </button>
 
         <div className="toolbar-divider" />

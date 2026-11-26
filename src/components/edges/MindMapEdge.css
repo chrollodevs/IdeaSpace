@@ -14,3 +14,11 @@
   stroke: #555555 !important;
   stroke-width: 1.5 !important;
 }
+
+:root[data-theme="drafting"] .mindmap-edge:hover .react-flow__edge-path {
+  stroke: var(--text-secondary) !important;
+}
+
+:root[data-theme="drafting"] .mindmap-edge.selected .react-flow__edge-path {
+  stroke: var(--text-primary) !important;
+}

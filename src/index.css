@@ -39,6 +39,12 @@
 
   /* Accent */
   --accent: #888888;
+
+  /* Sticky Notes (Dark: softened paper yellow) */
+  --sticky-bg: #f4e5a4;
+  --sticky-text: #2b231b;
+  --sticky-header-bg: rgba(43, 35, 27, 0.06);
+  --sticky-muted: rgba(43, 35, 27, 0.45);
 }
 
 /* Light Theme Aesthetic Palette (Warm / Eye Comfort) */
@@ -64,6 +70,46 @@
   --node-leaf-bg-selected: #fffcf8;
 
   --accent: #a6917e;
+
+  /* Sticky Notes (Light: warm softened paper yellow) */
+  --sticky-bg: #f8eac0;
+  --sticky-text: #2b231b;
+  --sticky-header-bg: rgba(43, 35, 27, 0.05);
+  --sticky-muted: rgba(43, 35, 27, 0.45);
+}
+
+/* Drafting Theme (Muted Architect's Desk Mat) */
+:root[data-theme="drafting"] {
+  --bg-color: #1b2621;
+  --canvas-bg: #1b2621;
+  --panel-bg: #283931;
+  --toolbar-bg: #223029;
+  --panel-border: #425a4e;
+  --border-color: #466053;
+  --text-primary: #e6ede8;
+  --text-secondary: #b6c8bd;
+  --text-tertiary: #7e9689;
+
+  /* Nodes Drafting — distinct lighter muted sage surfaces above canvas */
+  --node-bg: #31453b;
+  --node-border: #4b6759;
+  --node-bg-hover: #384f44;
+  --node-bg-selected: #3d564a;
+
+  --node-leaf-bg: #2b3d34;
+  --node-leaf-border: #425b4f;
+  --node-leaf-bg-hover: #32463c;
+  --node-leaf-bg-selected: #364c41;
+
+  --accent: #8ead9c;
+  --edge-color: #536e60;
+  --grid-color: rgba(176, 202, 188, 0.09);
+
+  /* Sticky Notes (Drafting: muted sage green complementing desk mat) */
+  --sticky-bg: #3b5347;
+  --sticky-text: #e6ede8;
+  --sticky-header-bg: rgba(230, 237, 232, 0.07);
+  --sticky-muted: rgba(230, 237, 232, 0.5);
 }
 
 /* Typography Attributes */

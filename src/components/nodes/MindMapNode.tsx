@@ -27,11 +27,17 @@ function MindMapNodeComponent({ id, data, selected }: NodeProps) {
   const deleteNode = useMindMapStore((s) => s.deleteNode);
   const updateNode = useMindMapStore((s) => s.updateNode);
   const updateNoteOverlay = useMindMapStore((s) => s.updateNoteOverlay);
+  const focusedRootId = useMindMapStore((s) => s.focusedRootId);
+  const setFocusedRoot = useMindMapStore((s) => s.setFocusedRoot);
+  const linkingSourceId = useMindMapStore((s) => s.linkingSourceId);
+  const startLinking = useMindMapStore((s) => s.startLinking);
+  const addCrossLink = useMindMapStore((s) => s.addCrossLink);
 
   const openNotes = useMindMapStore((s) => s.openNotes);
   const nodeContent = useMindMapStore((s) => s.nodes[id]?.content || '');
   const noteState = openNotes[id];
   const isNoteOpen = !!noteState;
+  const hasSavedContent = nodeContent.trim().length > 0;
 
   const [isRenaming, setIsRenaming] = useState(false);
   const [renameValue, setRenameValue] = useState(nodeData.label);
@@ -69,11 +75,23 @@ function MindMapNodeComponent({ id, data, selected }: NodeProps) {
     }
   }, [isRenaming]);
 
-  // Single click: toggle note overlay
-  const handleClick = useCallback(() => {
-    if (isRenaming) return;
-    toggleNoteOverlay(id);
-  }, [id, toggleNoteOverlay, isRenaming]);
+  // Single click: complete cross-link if linking, otherwise toggle note overlay
+  const handleClick = useCallback(
+    (e: React.MouseEvent) => {
+      if (isRenaming) return;
+      if (linkingSourceId) {
+        e.stopPropagation();
+        if (linkingSourceId === id) {
+          startLinking(null);
+        } else {
+          addCrossLink(linkingSourceId, id);
+        }
+        return;
+      }
+      toggleNoteOverlay(id);
+    },
+    [id, toggleNoteOverlay, isRenaming, linkingSourceId, startLinking, addCrossLink]
+  );
 
 
 
@@ -137,6 +155,18 @@ function MindMapNodeComponent({ id, data, selected }: NodeProps) {
     closeContextMenu();
     deleteNode(id);
   }, [id, deleteNode, closeContextMenu]);
+
+  const isFocusedRoot = focusedRootId === id;
+  const handleCtxFocus = useCallback(() => {
+    closeContextMenu();
+    setFocusedRoot(isFocusedRoot ? null : id);
+  }, [id, isFocusedRoot, setFocusedRoot, closeContextMenu]);
+
+  const isLinkingSource = linkingSourceId === id;
+  const handleCtxLink = useCallback(() => {
+    closeContextMenu();
+    startLinking(isLinkingSource ? null : id);
+  }, [id, isLinkingSource, startLinking, closeContextMenu]);
 
   // Close context menu on outside click
   useEffect(() => {
@@ -260,7 +290,7 @@ function MindMapNodeComponent({ id, data, selected }: NodeProps) {
     <div className="mindmap-node-wrapper">
       {/* The actual node */}
       <div
-        className={`mindmap-node ${selected ? 'selected' : ''} ${nodeData.isRoot ? 'root-node' : ''} ${nodeData.hasChildren ? 'has-children' : 'leaf-node'}`}
+        className={`mindmap-node ${selected ? 'selected' : ''} ${nodeData.isRoot ? 'root-node' : ''} ${nodeData.hasChildren ? 'has-children' : 'leaf-node'} ${isLinkingSource ? 'linking-source' : ''}`}
         onClick={handleClick}
         onContextMenu={handleContextMenu}
       >
@@ -281,8 +311,11 @@ function MindMapNodeComponent({ id, data, selected }: NodeProps) {
           ) : (
             <span className="node-title">
               {nodeData.label}
-              {isNoteOpen && (
-                <span className="note-indicator" title="Note is open" />
+              {(isNoteOpen || hasSavedContent) && (
+                <span
+                  className={`note-indicator ${isNoteOpen ? 'open' : 'has-content'}`}
+                  title={isNoteOpen ? 'Note is open' : 'Has saved note'}
+                />
               )}
             </span>
           )}
@@ -311,6 +344,12 @@ function MindMapNodeComponent({ id, data, selected }: NodeProps) {
             {isNoteOpen ? 'Close Note' : 'Open Note'}
           </button>
           <button className="ctx-item" onClick={handleCtxAddChild}>Add child</button>
+          <button className="ctx-item" onClick={handleCtxLink}>
+            {isLinkingSource ? 'Cancel link' : 'Link to...'}
+          </button>
+          <button className="ctx-item" onClick={handleCtxFocus}>
+            {isFocusedRoot ? 'Exit focus' : 'Focus here'}
+          </button>
           <div className="ctx-divider" />
           <button className="ctx-item ctx-danger" onClick={handleCtxDelete}>Delete</button>
         </div>
@@ -339,7 +378,7 @@ function MindMapNodeComponent({ id, data, selected }: NodeProps) {
                   y1={cy < 0 ? Math.abs(cy) : 0} 
                   x2={cx < 0 ? 0 : Math.abs(cx)} 
                   y2={cy < 0 ? 0 : Math.abs(cy)} 
-                  stroke="#333" strokeWidth="1" strokeDasharray="4 4" 
+                  stroke="var(--border-color)" strokeWidth="1" strokeDasharray="4 4" 
                 />
               </svg>
             );

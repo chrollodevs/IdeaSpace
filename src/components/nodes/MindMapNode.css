@@ -47,6 +47,11 @@
   transform: scale(1.02);
 }
 
+.mindmap-node.linking-source {
+  border-style: dashed;
+  border-color: var(--text-primary);
+}
+
 .mindmap-node.root-node {
   border-color: var(--text-secondary);
 }
@@ -111,13 +116,25 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--text-tertiary);
   flex-shrink: 0;
-  transition: background-color 0.2s ease-out;
+  transition: background-color 0.2s ease-out, border-color 0.2s ease-out;
 }
 
-.mindmap-node:hover .note-indicator {
+.note-indicator.has-content {
+  border: 1.25px solid var(--text-tertiary);
+  background: transparent;
+}
+
+.note-indicator.open {
   background: var(--text-secondary);
+}
+
+.mindmap-node:hover .note-indicator.has-content {
+  border-color: var(--text-secondary);
+}
+
+.mindmap-node:hover .note-indicator.open {
+  background: var(--text-primary);
 }
 
 /* Inline rename input */

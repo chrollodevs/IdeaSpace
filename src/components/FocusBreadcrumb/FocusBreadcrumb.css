@@ -1,0 +1,51 @@
+.focus-breadcrumb {
+  position: fixed;
+  top: 56px;
+  left: 14px;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: calc(100vw - 28px);
+  padding: 4px 10px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  font-family: var(--font-family);
+  font-size: 12px;
+}
+
+.focus-breadcrumb-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.focus-breadcrumb-sep {
+  color: var(--text-tertiary);
+  user-select: none;
+}
+
+.focus-breadcrumb-btn {
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  border-radius: 2px;
+  font-family: var(--font-family);
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+
+.focus-breadcrumb-btn:hover {
+  background: var(--node-bg-hover);
+  color: var(--text-primary);
+}
+
+.focus-breadcrumb-current {
+  padding: 2px 4px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
